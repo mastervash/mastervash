@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a080e">
+<meta name="description" content="Browse Vash’s public builds from the Night Shift Console.">
+<title>Night Shift Console · Vash</title>
+<style>
+:root{color-scheme:dark;--bg:#0a080e;--panel:#15101b;--line:#45324e;--text:#fff2fb;--mute:#ceb9d6;--red:#ff8da9;--violet:#d9b3ff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+a{color:var(--violet);text-underline-offset:.2em}
+a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+::selection{background:var(--violet);color:var(--bg)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 .45rem;font-size:.875rem}
+.hero{display:block;width:100%;height:auto}
+.intro{margin:1.55rem 0 1.25rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.55rem);line-height:1.12;letter-spacing:-.03em}
+.intro p{color:var(--mute);margin-top:.45rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,.48fr);gap:1rem;align-items:start}
+.console,.builds{background:var(--panel);border:1px solid var(--line);border-radius:.65rem;box-shadow:0 14px 28px #0005}
+.console{padding:1rem}
+.console h2,.builds h2{font-size:1rem}
+.output{min-height:6.25rem;margin:.75rem 0;border-block:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}
+.output p+p,.output a{margin-top:.45rem}
+.output a{display:inline-block;margin-right:1rem}
+.echo,kbd,input,code{font-family:var(--mono)}
+.echo{color:var(--red)}
+.output[data-error]{border-color:#a65a7c}
+form{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+label{color:var(--mute);font-size:.875rem}
+input{flex:1;min-width:5rem;width:0;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:.3rem;color:var(--text);padding:.55rem .65rem;font-size:1rem;caret-color:var(--red)}
+input::placeholder{color:var(--mute)}
+button{border:1px solid #926479;border-radius:.3rem;color:var(--text);background:#462032;padding:.5rem .75rem;min-height:44px;font:inherit;cursor:pointer}
+button:hover{background:#622945}
+.commands{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+.commands button{background:#21162a;border-color:var(--line);color:var(--violet);padding:.35rem .65rem}
+.commands button:hover{border-color:var(--violet)}
+.builds{padding:1rem .85rem}
+.builds ul{list-style:none;padding:0;margin:.55rem 0 0}
+.builds li+li{border-top:1px solid var(--line)}
+.builds :is(a,button){display:block;width:100%;padding:.55rem .35rem;border:0;background:transparent;text-align:left;text-decoration:none;color:var(--violet)}
+.builds :is(a,button):hover{background:#21162a;color:var(--text)}
+.builds span{display:block;color:var(--mute);font-size:.82rem}
+[hidden]{display:none!important}
+@media(max-width:42rem){.workspace{grid-template-columns:1fr}}
+@media(max-width:25rem){label{width:100%}}
+</style>
+<main>
+  <a class="back" href="https://github.com/mastervash">Back to GitHub profile</a>
+  <img class="hero" src="night-shift.svg" width="880" height="320" alt="VASH, after-hours build log: neon skyline and server rack.">
+  <header class="intro">
+    <h1>Night Shift Console</h1>
+    <p>Multiplayer sandboxes, automation tools, and apps I can run on my own hardware.</p>
+  </header>
+  <div class="workspace">
+    <section class="console" aria-labelledby="terminal-title" hidden>
+      <h2 id="terminal-title">Project terminal</h2>
+      <div class="output" role="status" aria-atomic="true" id="output" tabindex="-1">
+        <p class="echo">&gt; ready</p>
+        <p>Type <code>help</code> for commands, or pick a build to open its dossier.</p>
+      </div>
+      <form>
+        <label for="command">Command</label>
+        <input id="command" placeholder="help" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" enterkeyhint="go">
+        <button>Run</button>
+      </form>
+      <div class="commands" aria-label="Command shortcuts">
+        <button type="button" data-cmd="help">Help</button>
+        <button type="button" data-cmd="stack">Stack</button>
+        <button type="button" data-cmd="clear">Clear</button>
+      </div>
+    </section>
+    <nav class="builds" aria-labelledby="build-title">
+      <h2 id="build-title">Build index</h2>
+      <ul>
+        <li><a href="https://github.com/mastervash/wvtt" data-key="wvtt" data-copy="A multiplayer 3D tabletop in your browser. Share layouts and optional rules scripts as game packs."><strong>WVTT</strong><span>3D tabletop sandbox</span></a></li>
+        <li><a href="https://github.com/mastervash/rtk-dashboard" data-key="rtkdash" data-copy="Token savings, project breakdowns, and a live command feed for Rust Token Killer." data-demo="https://mastervash.github.io/rtk-dashboard/"><strong>rtkdash</strong><span>Terminal analytics</span></a></li>
+        <li><a href="https://github.com/mastervash/ez-macro" data-key="ez-macro" data-copy="Windows macros and per-app hotkeys, with text expansion and a transparent HUD."><strong>EZ Macro</strong><span>Windows automation</span></a></li>
+        <li><a href="https://github.com/mastervash/precolab" data-key="precolab" data-copy="Self-hosted docs, Kanban, chat, and whiteboards. Real-time editing with Yjs; deploy with Docker Compose."><strong>PrecoLab</strong><span>Self-hosted teamwork</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<script>
+  const output = document.querySelector('#output');
+  const input = document.querySelector('#command');
+  const projects = new Map([...document.querySelectorAll('[data-key]')].map(link => [link.dataset.key, link]));
+  const add = (tag, text, className = '') => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.className = className;
+    output.append(node);
+    return node;
+  };
+  // ponytail: fixed portfolio commands only; no shell, API, or visitor data.
+  function run(raw) {
+    const cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!cmd) return;
+    output.replaceChildren();
+    output.removeAttribute('data-error');
+    if (cmd === 'clear') {
+      add('p', 'Console cleared. Type help to see commands.');
+      return;
+    }
+    add('p', '> ' + raw.trim(), 'echo');
+    if (cmd === 'help') {
+      add('p', 'ls — list builds · open <build> — read a dossier · stack — show tools · clear — reset output');
+      add('p', 'Try: open wvtt');
+    } else if (cmd === 'ls') {
+      add('p', [...projects.keys()].join(' / '));
+    } else if (cmd === 'stack') {
+      add('p', 'On the rack: Proxmox · Linux · Docker');
+      add('p', 'In the editor: TypeScript · React · Node.js');
+    } else if (projects.has(cmd.replace(/^open /, ''))) {
+      const project = projects.get(cmd.replace(/^open /, ''));
+      add('p', project.dataset.copy);
+      add('a', 'View ' + project.querySelector('strong').textContent + ' source').href = project.href;
+      if (project.dataset.demo) add('a', 'Tour the dashboard').href = project.dataset.demo;
+    } else {
+      output.setAttribute('data-error', '');
+      add('p', 'Unknown command or build. Type help for commands or ls for build names.');
+    }
+  }
+  document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    run(input.value);
+    input.value = '';
+  });
+  document.querySelectorAll('[data-cmd]').forEach(button => button.addEventListener('click', () => run(button.dataset.cmd)));
+  for (const [key, link] of projects) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'output');
+    button.append(...link.cloneNode(true).childNodes);
+    button.addEventListener('click', () => {
+      run('open ' + key);
+      output.focus();
+      output.scrollIntoView({block: 'nearest'});
+    });
+    link.replaceWith(button);
+  }
+  document.querySelector('.console').hidden = false;
+</script>
+</html>
