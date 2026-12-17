@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="title desc">
+  <title id="title">VASH — Night Shift</title>
+  <desc id="desc">Angular chrome lettering with red and violet glitch offsets, a neon skyline, and an illuminated server rack.</desc>
+  <defs>
+    <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#ff3e62"/><stop offset=".52" stop-color="#593356"/><stop offset="1" stop-color="#b367ff"/></linearGradient>
+    <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff5fe"/><stop offset=".5" stop-color="#f2dfff"/><stop offset=".53" stop-color="#c9a9f4"/><stop offset="1" stop-color="#fff0fc"/></linearGradient>
+    <linearGradient id="city" x2="0" y2="1"><stop stop-color="#261234"/><stop offset="1" stop-color="#09070d"/></linearGradient>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#382045"/><stop offset=".22" stop-color="#1b1123"/><stop offset="1" stop-color="#0c0910"/></linearGradient>
+    <radialGradient id="red"><stop stop-color="#8d143a" stop-opacity=".77"/><stop offset="1" stop-color="#8d143a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet"><stop stop-color="#6c2ac1" stop-opacity=".88"/><stop offset="1" stop-color="#6c2ac1" stop-opacity="0"/></radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3.5h4" stroke="#000" stroke-opacity=".32"/></pattern>
+    <pattern id="windows" width="16" height="17" patternUnits="userSpaceOnUse"><path d="M5 5h4v2H5z" fill="#df84ff" fill-opacity=".43"/></pattern>
+    <pattern id="stripe" width="12" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 0h5v24H0z" fill="#ff5675"/></pattern>
+    <path id="frame" d="M25 1H855l24 24v270l-24 24H25L1 295V25z"/>
+    <clipPath id="inside"><use href="#frame"/></clipPath>
+    <clipPath id="breaks"><path d="M46 111h398v6H46zm0 42h398v4H46zm0 24h398v3H46z"/></clipPath>
+    <path id="skyline" d="M407 222v-35h21v-24h25v-34h18v-13h8v13h18v59h13v-34h26v-68h13V70h8v16h19v31h11v105h17v-59h19v-14h20v73h16V123h21V96h10v27h18v50h27v49h14v-84h21v-30h12V89h3v19h20v51h13v63h18v-77h12v-8h17v8h21v77h12v45H407z"/>
+    <path id="mark" fill-rule="evenodd" d="M56 96h25l23 67 24-67h25l-36 101H91zm102 101 34-101h31l35 101h-25l-6-20h-39l-6 20zm36-39h27l-14-42zm77-62h75v20h-58v20h46l15 15v31l-15 15h-73v-20h63v-21h-48l-15-15v-30zm94 0h24v39h36V96h24v101h-24v-41h-36v41h-24z"/>
+    <g id="bay">
+      <path d="M6 0h168l6 6v26H0V6z" fill="url(#steel)" stroke="#9a5caa"/>
+      <path d="M6 6h168M18 13h34m-34 7h26m31-7h38m-38 7h21" stroke="#d5a1e2" stroke-opacity=".5"/>
+      <rect x="127" y="10" width="40" height="13" rx="2" fill="#09060d" stroke="#573262"/>
+      <path d="M134 14h6v5h-6z" fill="#ff5276"/><path d="M145 14h6v5h-6zm11 0h4v5h-4z" fill="#c288ff"/>
+    </g>
+  </defs>
+  <g clip-path="url(#inside)">
+    <path d="M0 0h880v320H0z" fill="#08060c"/>
+    <ellipse cx="27" cy="143" rx="324" ry="206" fill="url(#red)"/>
+    <ellipse cx="685" cy="170" rx="284" ry="203" fill="url(#violet)"/>
+    <path d="M0 246h880v74H0z" fill="#100814"/>
+    <use href="#skyline" fill="url(#city)" stroke="#a25ac6" stroke-opacity=".49"/>
+    <use href="#skyline" fill="url(#windows)"/>
+    <path d="M449 247h431m-445 7h445m-464 12h464m-487 18h487m-514 28h514m-137-65 118 72m-147-72 70 72m-103-72 17 72m-49-72-38 72m8-72-98 72m65-72-150 72" fill="none" stroke="#b367ff" stroke-opacity=".35"/>
+    <path d="M451 246h429" stroke="#fe6997" stroke-opacity=".68"/>
+    <path d="M0 0h880v320H0z" fill="url(#scan)"/>
+    <path d="M15 68h92m374 0h382m-848 197h850" stroke="#6e3c66"/>
+    <path d="M17 68h30m441 0h70m279 0h25M17 265h69m685 0h91" stroke="#ff5476" stroke-width="2"/>
+    <path d="M473 105h68l18 18h73M482 208h52l30-30h68m150-63h43l17-17h38m-98 114h43l28 28h27" stroke="#d481ff" stroke-opacity=".64" fill="none"/>
+    <g fill="#f2a5ff"><circle cx="473" cy="105" r="3"/><circle cx="482" cy="208" r="3"/><circle cx="842" cy="98" r="3"/></g>
+    <path d="M602 87h182l15 15v122l-14 14H598l-13-13V105z" fill="#0c0811" fill-opacity=".94" stroke="#a458ba"/>
+    <path d="M585 126v-21l17-18h38m159 125v12l-14 14h-36" stroke="#ffc0f5" fill="none" stroke-width="2"/>
+    <use href="#bay" x="602" y="105"/><use href="#bay" x="602" y="147"/><use href="#bay" x="602" y="189"/>
+    <path d="M592 113v77" stroke="#ff355e" stroke-width="2"/><path d="M792 138v78" stroke="#b361ff" stroke-width="2"/>
+    <use href="#mark" x="-4" y="3" fill="#ff3f65" fill-opacity=".8"/>
+    <use href="#mark" x="5" y="4" fill="#a84dff" fill-opacity=".82"/>
+    <use href="#mark" fill="url(#chrome)"/>
+    <g clip-path="url(#breaks)"><use href="#mark" fill="#150a1d"/><use href="#mark" x="-9" fill="#ff6d8a" fill-opacity=".83"/><use href="#mark" x="7" fill="#d3a4ff" fill-opacity=".85"/></g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">
+      <text x="56" y="51" fill="#ff8eaa" font-size="25" letter-spacing="1">&gt;_ @mastervash</text>
+      <text x="56" y="238" fill="#ffedf8" font-size="29" letter-spacing="2">NIGHT SHIFT</text>
+      <text x="56" y="300" fill="#e2b9f4" font-size="21" letter-spacing="1.5">AFTER-HOURS BUILD LOG</text>
+      <text x="663" y="51" fill="#e4bcfa" font-size="23" letter-spacing="1">// NODE 01</text>
+    </g>
+    <path d="M693 279h117v22H693z" fill="url(#stripe)" opacity=".77"/>
+    <path d="M461 125h25m-19 6h8m-14 53h21m-15 6h11" stroke="#ec6b95" stroke-width="2" opacity=".72"/>
+  </g>
+  <use href="#frame" fill="none" stroke="url(#edge)" stroke-width="2"/>
+</svg>
